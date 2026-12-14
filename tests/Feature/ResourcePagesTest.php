@@ -1,5 +1,6 @@
 <?php
 
+use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Auth\User;
 use JeffersonGoncalves\FilamentMailEditor\Resources\EmailBrandKits\Pages as BrandKitPages;
@@ -60,8 +61,7 @@ it('renders the edit pages filled with the record', function (string $page, stri
     $record = $model::factory()->create();
 
     livewire($page, ['record' => $record->getRouteKey()])
-        ->assertSuccessful()
-        ->assertFormSet(['name' => $record->name]);
+        ->assertSuccessful()->assertSchemaStateSet(['name' => $record->name], 'form');
 })->with([
     [TemplatePages\EditEmailTemplate::class, EmailTemplate::class],
     [CategoryPages\EditEmailTemplateCategory::class, EmailTemplateCategory::class],
@@ -74,8 +74,7 @@ it('duplicates a template from the table', function () {
     $template = EmailTemplate::factory()->create(['name' => 'Welcome']);
 
     livewire(TemplatePages\ListEmailTemplates::class)
-        ->assertCanSeeTableRecords([$template])
-        ->assertTableActionVisible('openBuilder', $template)
+        ->assertCanSeeTableRecords([$template])->assertActionVisible(TestAction::make('openBuilder')->table($template))
         ->callTableAction('duplicate', $template);
 
     expect(EmailTemplate::where('name', 'Welcome (copy)')->exists())->toBeTrue();
