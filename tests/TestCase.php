@@ -19,7 +19,6 @@ use JeffersonGoncalves\MailEditor\MailEditorServiceProvider;
 use JeffersonGoncalves\PestPluginDatabaseMigrations\LoadsPackageMigrations;
 use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
-use RyanChandler\BladeCaptureDirective\BladeCaptureDirectiveServiceProvider;
 
 class TestCase extends Orchestra
 {
@@ -45,7 +44,6 @@ class TestCase extends Orchestra
     protected function getPackageProviders($app): array
     {
         return [
-            BladeCaptureDirectiveServiceProvider::class,
             BladeIconsServiceProvider::class,
             BladeHeroiconsServiceProvider::class,
             LivewireServiceProvider::class,
