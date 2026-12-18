@@ -8,7 +8,7 @@
         "dev": "node bin/build.js --dev"
     },
     "devDependencies": {
-        "cssnano": "^10.0.0",
+        "cssnano": "^10.1.0",
         "esbuild": "^0.28.2",
         "npm-run-all2": "^9.1.0",
         "postcss": "^8.5.34",
